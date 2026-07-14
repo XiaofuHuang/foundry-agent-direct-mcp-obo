@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+#
+# Deploy the private Entra-protected MCP server to Azure Container Apps.
+#
+#   azd up
+#
+# Provide the app-registration values as azd environment variables first, e.g.:
+#   azd env set MCP_TENANT_ID   <tenant-guid>
+#   azd env set MCP_AUDIENCE    api://<mcp-app-id>
+#   azd env set MCP_REQUIRED_SCOPE Mcp.Access        # optional
+# MCP_PUBLIC_URL is the Container App's own URL; after the first deploy, read it
+# from `azd show` (or the portal) and set it, then `azd deploy` again so the
+# protected-resource metadata advertises the correct resource:
+#   azd env set MCP_PUBLIC_URL https://<app>.<region>.azurecontainerapps.io
+name: private-entra-mcp
+services:
+  mcp:
+    host: containerapp
+    language: docker
+    project: ./src
+    docker:
+      path: Dockerfile
+    env:
+      MCP_TENANT_ID: ${MCP_TENANT_ID}
+      MCP_AUDIENCE: ${MCP_AUDIENCE}
+      MCP_PUBLIC_URL: ${MCP_PUBLIC_URL}
+      MCP_REQUIRED_SCOPE: ${MCP_REQUIRED_SCOPE}

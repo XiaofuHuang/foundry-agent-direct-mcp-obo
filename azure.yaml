@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+
+requiredVersions:
+    extensions:
+        azure.ai.agents: '>=1.0.0-beta.4'
+name: agent-framework-agent-with-direct-mcp-obo-exchange-responses
+services:
+    agent-framework-agent-with-direct-mcp-obo-exchange-responses:
+        project: src/agent-framework-agent-with-direct-mcp-obo-exchange-responses
+        host: azure.ai.agent
+        language: python
+        uses:
+            - ai-project
+        codeConfiguration:
+            entryPoint: main.py
+            runtime: python_3_13
+        container:
+            resources:
+                cpu: "0.5"
+                memory: 1Gi
+        description: An Agent Framework agent that connects directly to an MCP server using a real Entra On-Behalf-Of token exchange (no toolbox).
+        environmentVariables:
+            - name: AZURE_AI_MODEL_DEPLOYMENT_NAME
+              value: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
+            - name: OBO_TENANT_ID
+              value: ${OBO_TENANT_ID}
+            - name: OBO_CLIENT_ID
+              value: ${OBO_CLIENT_ID}
+            - name: OBO_CLIENT_SECRET
+              value: ${OBO_CLIENT_SECRET}
+            - name: MCP_SERVER_URL
+              value: ${MCP_SERVER_URL}
+            - name: MCP_TOKEN_SCOPE
+              value: ${MCP_TOKEN_SCOPE}
+        kind: hosted
+        metadata:
+            tags:
+                - Agent Framework
+                - AI Agent Hosting
+                - Azure AI AgentServer
+                - Responses Protocol
+                - Streaming
+        name: agent-framework-agent-with-direct-mcp-obo-exchange-responses
+        protocols:
+            - protocol: responses
+              version: 2.0.0
+    ai-project:
+        project: ""
+        host: azure.ai.project
+        language: ""
+        deployments:
+            - model:
+                format: OpenAI
+                name: gpt-5.4-mini
+                version: "2026-03-17"
+              name: gpt-5.4-mini
+              sku:
+                capacity: 10
+                name: GlobalStandard
+infra:
+    provider: microsoft.foundry
