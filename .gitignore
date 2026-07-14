@@ -1,0 +1,15 @@
+# Secrets & local azd state — never commit
+.azure/
+.env
+.env.lock
+*.env.lock
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor
+.vscode/
+.DS_Store
